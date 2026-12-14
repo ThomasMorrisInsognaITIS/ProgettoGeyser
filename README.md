@@ -3,11 +3,11 @@ Progetto Ristorante Online
   
 1. Architettura e scelte tecnologiche
 
-Il gruppo ha sviluppato il client Desktop dell’applicazione, realizzato come applicazione Windows Forms in C#. Il client consente di consultare il menu, selezionare i piatti e le relative quantità, calcolare il totale e inviare un ordine al servizio dei fattorini. La comunicazione con il server avviene tramite richieste HTTP agli endpoint REST; il server fornisce i dati del menu e delle città e riceve gli ordini.
+Il nostro gruppo ha sviluppato il client Desktop dell’applicazione, realizzato come applicazione Windows Forms in C#. Il client consente di consultare il menu, selezionare i piatti e le relative quantità, calcolare il totale e inviare un ordine al servizio dei fattorini. La comunicazione con il server avviene tramite richieste HTTP agli endpoint REST; il server fornisce i dati del menu e delle città e riceve gli ordini.
 
-Lo stack ricavabile dal codice comprende C# e Windows Forms, HttpClient per le richieste HTTP e System.Text.Json per la deserializzazione delle risposte JSON. Sono inoltre utilizzati componenti .NET per la gestione di immagini, file locali e formattazione dei prezzi. L’indirizzo IP del server viene richiesto all’avvio; se non è valido o non viene inserito, il client assume che il server sia disponibile in locale, però questa soluzione è temporanea in attesa che al posto di un IP che possiamo mettere permanentemente un nome simbolico.
+Lo stack utilizzato comprende C# e Windows Forms, HttpClient per le richieste HTTP e System.Text.Json per la deserializzazione delle risposte JSON. Sono inoltre utilizzati componenti .NET per la gestione di immagini, file locali e formattazione dei prezzi. L’indirizzo IP del server viene richiesto all’avvio; se non è valido o non viene inserito, il client assume che il server sia disponibile in locale; questa soluzione è temporanea in attesa che il server possa essere attivo a un indirizzo web.
 
-Il client conserva una copia locale del menu, comprensiva di dati e immagini, per consentire l’uso dell’applicazione quando il server non è raggiungibile. Se non è disponibile neppure una copia salvata valida, viene caricato un menu predefinito incluso nel programma.
+Il client conserva una copia locale del menu, comprensiva di dati e immagini, per consentire l’uso dell’applicazione anche quando il server non è raggiungibile. Se non è disponibile neppure una copia salvata valida, viene caricato un menu predefinito incluso hardcoded nel programma.
 
 2. Contratto API e integrazione
 
@@ -95,3 +95,4 @@ L’invio usa una richiesta POST con contenuto JSON in codifica UTF-8. In caso d
     {
         response.EnsureSuccessStatusCode();
     }
+
