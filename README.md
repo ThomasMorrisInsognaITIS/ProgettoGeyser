@@ -1,6 +1,6 @@
-#Relazione tecnica – Client Desktop Progetto Geyser
+# Relazione tecnica – Client Desktop Progetto Geyser
   
-##1. Architettura e scelte tecnologiche
+## 1. Architettura e scelte tecnologiche
 
 Il nostro gruppo ha sviluppato il client Desktop dell’applicazione, realizzato come applicazione Windows Forms in C#. Il client consente di consultare il menu, selezionare i piatti e le relative quantità, calcolare il totale e inviare un ordine al servizio dei fattorini. La comunicazione con il server avviene tramite richieste HTTP agli endpoint REST; il server fornisce i dati del menu e delle città e riceve gli ordini.
 
@@ -8,7 +8,7 @@ Lo stack utilizzato comprende C# e Windows Forms, HttpClient per le richieste HT
 
 Il client conserva una copia locale del menu, comprensiva di dati e immagini, per consentire l’uso dell’applicazione anche quando il server non è raggiungibile. Se non è disponibile neppure una copia salvata valida, viene caricato un menu predefinito incluso hardcoded nel programma.
 
-##2. Contratto API e integrazione
+## 2. Contratto API e integrazione
 
 Gli endpoint utilizzati dal nostro client sono i seguenti:
 
@@ -60,7 +60,7 @@ Richiesta inviata per un ordine:
       "intestatario": "Mario Rossi"
     }
 
-#3. Sviluppo del modulo e funzionalità
+## 3. Sviluppo del modulo e funzionalità
 
 Il client carica il menu dal server e mostra nome, prezzo, descrizione e immagine dei piatti. L’utente può modificare le quantità nel carrello; il programma aggiorna il totale, visualizzato con formattazione monetaria italiana. Prima dell’invio, una schermata di riepilogo raccoglie intestatario, indirizzo, città e richieste particolari e richiede la conferma dell’ordine. Sono previsti controlli per impedire la conferma se mancano nome, indirizzo o città.
 
