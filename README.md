@@ -21,41 +21,43 @@ Esempi semplificati dei payload attesi e inviati:
 
 Risposta del server per il menu — esempio illustrativo della struttura deserializzata dal client:
 
-[
-  {
-    "id": 1,
-    "nomePiatto": "Nome del piatto",
-    "prezzo": "12.50",
-    "descrizione": "Descrizione del piatto",
-    "immagineBase64": "..."
-  }
-]
+    [
+      {
+        "id": 1,
+        "nomePiatto": "Nome del piatto",
+        "prezzo": "12.50",
+        "descrizione": "Descrizione del piatto",
+        "immagineBase64": "..."
+      }
+    ] 
+
 
 Risposta del server per le città — esempio illustrativo:
 
-[
-  {
-    "id": 1,
-    "citta": "Roma",
-    "latitudine": 41.9,
-    "longitudine": 12.5
-  }
-]
+    [
+      {
+        "id": 1,
+        "citta": "Roma",
+        "latitudine": 41.9,
+        "longitudine": 12.5
+      } 
+    ]
 
 Richiesta inviata per un ordine:
 
-{
-  "citta": "Roma",
-  "indirizzo": "Via Esempio 1",
-  "piatti": [
     {
-      "idPiatto": 1,
-      "quantita": 2
+      "citta": "Roma",
+      "indirizzo": "Via Esempio 1",
+      "piatti": 
+      [
+        {
+         "idPiatto": 1,
+         "quantita": 2
+        }
+      ],
+      "richiesteParticolari": "Nessuna",
+      "intestatario": "Mario Rossi"
     }
-  ],
-  "richiesteParticolari": "Nessuna",
-  "intestatario": "Mario Rossi"
-}
 
 3. Sviluppo del modulo e funzionalità
 
@@ -69,30 +71,27 @@ Di seguito due snippet, ridotti ai passaggi essenziali:
 
 La chiamata recupera il menu in modo asincrono, verifica che la risposta HTTP sia riuscita e converte il JSON in oggetti utilizzabili dall’interfaccia.
 
-using (HttpResponseMessage response =
-       await client.GetAsync($"{API_IP}/api/menu"))
-{
-    response.EnsureSuccessStatusCode();
-    json = await response.Content.ReadAsStringAsync();
-}
+    using (HttpResponseMessage response = await client.GetAsync($"{API_IP}/api/menu"))
+    {
+      response.EnsureSuccessStatusCode();
+      json = await response.Content.ReadAsStringAsync();
+    }
 
-var piattiRicevuti =
-    JsonSerializer.Deserialize<List<PiattoRicevuto>>(
-        json,
-        new JsonSerializerOptions
-        {
-            PropertyNameCaseInsensitive = true,
-            IncludeFields = true
-        });
+    var piattiRicevuti = JsonSerializer.Deserialize<List<PiattoRicevuto>>
+        (
+            json,
+            new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true,
+                IncludeFields = true
+            }
+        );
 
 L’invio usa una richiesta POST con contenuto JSON in codifica UTF-8. In caso di successo, il client mostra una conferma e azzera il carrello; in caso di errore, mostra un messaggio e non completa la procedura di azzeramento.
 
-string json = /* composizione dei dati dell'ordine */;
+    string json = /* composizione dei dati dell'ordine */;
 
-using (HttpResponseMessage response =
-       await client.PostAsync(
-           $"{API_IP}/api/fattorini/ordini",
-           new StringContent(json, Encoding.UTF8, "application/json")))
-{
-    response.EnsureSuccessStatusCode();
-}
+    using (HttpResponseMessage response = await client.PostAsync( $"{API_IP}/api/fattorini/ordini",new StringContent(json, Encoding.UTF8, "application/json")))
+    {
+        response.EnsureSuccessStatusCode();
+    }
