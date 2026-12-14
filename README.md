@@ -60,17 +60,21 @@ Richiesta inviata per un ordine:
       "intestatario": "Mario Rossi"
     }
 
+In caso si verifichi un errore di comunicazione con il server, il client lo notifica all'utente e prova a gestire l'errore tramite i dati salvati in locale (in caso si tratti di una richiesta GET, come per il menu e per la lista delle città).
+
 ## 3. Sviluppo del modulo e funzionalità
 
-Il client carica il menu dal server e mostra nome, prezzo, descrizione e immagine dei piatti. L’utente può modificare le quantità nel carrello; il programma aggiorna il totale, visualizzato con formattazione monetaria italiana. Prima dell’invio, una schermata di riepilogo raccoglie intestatario, indirizzo, città e richieste particolari e richiede la conferma dell’ordine. Sono previsti controlli per impedire la conferma se mancano nome, indirizzo o città.
+Il client carica correttamente il menu dal server e mostra nome, prezzo, descrizione e immagine dei piatti. L’utente può modificare le quantità nel carrello; il programma aggiorna il totale, visualizzato con formattazione monetaria italiana. Prima dell’invio, una schermata di riepilogo raccoglie intestatario, indirizzo, città e richieste particolari e richiede la conferma dell’ordine. Sono previsti controlli per impedire la conferma se mancano nome, indirizzo o città.
 
 Il menu ricevuto viene salvato localmente insieme alle immagini. In caso di errore di connessione o risposta HTTP non riuscita, il client tenta di usare i dati salvati e comunica all’utente la data dell’ultimo aggiornamento fatto. Se il salvataggio locale non è utilizzabile, viene caricato il menu predefinito incorporato nell’applicazione. Le città hanno una lista locale di ripiego; se la richiesta al server fallisce, il programma segnala l’errore e abilita la selezione basata sui dati presenti localmente.
 
 Le richieste sono asincrone e hanno un timeout configurato. Per le risposte HTTP, EnsureSuccessStatusCode() tratta gli status non riusciti come errori; il client gestisce inoltre timeout, problemi di connessione, URI non valido ed eccezioni generiche, mostrando messaggi all’utente.
 
-Di seguito due snippet, ridotti ai passaggi essenziali:
+Nonostante tutto, ci sono delle funzionalità che potrebbero migliorare il programma ma non sono implementate, come il salvataggio locale delle città dopo una richiesta riuscita e il salvataggio in locale degli ordini falliti, che si potrebbe provare a mandarli successivamente (per esempio al successivo avvio dell'app). Infine, per qualche motivo, fallisce la conversione dell'immagine del secondo piatto, al cui posto viene dunque mostrata l'immagine di default (ciò è probabilmente dovuto a un formato non atteso dell'immagine).
 
-La chiamata recupera il menu in modo asincrono, verifica che la risposta HTTP sia riuscita e converte il JSON in oggetti utilizzabili dall’interfaccia.
+Di seguito due snippet del codice, ridotti ai passaggi essenziali:
+
+La chiamata GET del menu recupera il menu in modo asincrono, verifica che la risposta HTTP sia riuscita e converte il JSON in oggetti utilizzabili dall’interfaccia.
 
     using (HttpResponseMessage response = await client.GetAsync($"{API_IP}/api/menu"))
     {
@@ -88,7 +92,7 @@ La chiamata recupera il menu in modo asincrono, verifica che la risposta HTTP si
             }
         );
 
-L’invio usa una richiesta POST con contenuto JSON in codifica UTF-8. In caso di successo, il client mostra una conferma e azzera il carrello; in caso di errore, mostra un messaggio e non completa la procedura di azzeramento.
+L’invio dell'ordine usa invece una richiesta POST con contenuto JSON in codifica UTF-8. In caso di successo, il client mostra una conferma e azzera il carrello; in caso di errore, mostra un messaggio e non completa la procedura di azzeramento, permettendo così all'utente di riprovare.
 
     string json = /* composizione dei dati dell'ordine */;
 
