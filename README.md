@@ -1,21 +1,22 @@
-Relazione tecnica – Client Desktop
-Progetto Ristorante Online
+#Relazione tecnica – Client Desktop Progetto Geyser
   
-1. Architettura e scelte tecnologiche
+##1. Architettura e scelte tecnologiche
 
 Il nostro gruppo ha sviluppato il client Desktop dell’applicazione, realizzato come applicazione Windows Forms in C#. Il client consente di consultare il menu, selezionare i piatti e le relative quantità, calcolare il totale e inviare un ordine al servizio dei fattorini. La comunicazione con il server avviene tramite richieste HTTP agli endpoint REST; il server fornisce i dati del menu e delle città e riceve gli ordini.
 
-Lo stack utilizzato comprende C# e Windows Forms, HttpClient per le richieste HTTP e System.Text.Json per la deserializzazione delle risposte JSON. Sono inoltre utilizzati componenti .NET per la gestione di immagini, file locali e formattazione dei prezzi. L’indirizzo IP del server viene richiesto all’avvio; se non è valido o non viene inserito, il client assume che il server sia disponibile in locale; questa soluzione è temporanea in attesa che il server possa essere attivo a un indirizzo web.
+Lo stack utilizzato comprende C# e Windows Forms, HttpClient per le richieste HTTP e System.Text.Json per la deserializzazione delle risposte JSON. Sono inoltre utilizzati componenti .NET per la gestione di immagini, file locali e formattazione dei prezzi. Durante i test abbiamo inoltre usato Swagger per verificare la connettività con il server e verificare l'esatto formato delle API. L’indirizzo IP del server viene momentaneamente richiesto all’avvio dell'app; questa soluzione è temporanea in attesa che il server possa essere attivo a un indirizzo web.
 
 Il client conserva una copia locale del menu, comprensiva di dati e immagini, per consentire l’uso dell’applicazione anche quando il server non è raggiungibile. Se non è disponibile neppure una copia salvata valida, viene caricato un menu predefinito incluso hardcoded nel programma.
 
-2. Contratto API e integrazione
+##2. Contratto API e integrazione
 
 Gli endpoint utilizzati dal nostro client sono i seguenti:
-Metodo	URL	Uso e dati principali.
-GET	/api/menu	Recupera l’elenco dei piatti. Il client si aspetta una risposta JSON con id, nomePiatto, prezzo, descrizione e immagineBase64.
-GET	/api/fattorini/citta	Recupera l’elenco delle città. Il client legge i campi id, citta, latitudine e longitudine.
-POST  /api/fattorini/ordini	Invia un ordine in JSON con città, indirizzo, piatti, richieste particolari e intestatario.
+
+| Metodo | URL | Uso e dati principali |
+|---|---|---|
+| GET | `/api/menu` | Recupera l’elenco dei piatti. Il client si aspetta una risposta JSON con `id`, `nomePiatto`, `prezzo`, `descrizione` e `immagineBase64`. |
+| GET | `/api/fattorini/citta` | Recupera l’elenco delle città. Il client legge i campi `id`, `citta`, `latitudine` e `longitudine`. |
+| POST | `/api/fattorini/ordini` | Invia un ordine in JSON con città, indirizzo, piatti, richieste particolari e intestatario. |
 
 Esempi semplificati dei payload attesi e inviati:
 
@@ -59,7 +60,7 @@ Richiesta inviata per un ordine:
       "intestatario": "Mario Rossi"
     }
 
-3. Sviluppo del modulo e funzionalità
+#3. Sviluppo del modulo e funzionalità
 
 Il client carica il menu dal server e mostra nome, prezzo, descrizione e immagine dei piatti. L’utente può modificare le quantità nel carrello; il programma aggiorna il totale, visualizzato con formattazione monetaria italiana. Prima dell’invio, una schermata di riepilogo raccoglie intestatario, indirizzo, città e richieste particolari e richiede la conferma dell’ordine. Sono previsti controlli per impedire la conferma se mancano nome, indirizzo o città.
 
