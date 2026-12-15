@@ -101,3 +101,18 @@ L’invio dell'ordine usa invece una richiesta POST con contenuto JSON in codifi
         response.EnsureSuccessStatusCode();
     }
 
+## 4. Coordinamento e lavoro di gruppo
+
+Ci siamo dovuti coordinare relativamente poco con gli altri gruppi; principalmente con quello del server. Infatti, oltre a doverci comunicare ogni volta l'IP per la momentanea modalità di prova, ci siamo confrontati per definire le API necessarie, che cosa dovessero contenere le suddette API e l'ordine degli elementi. Grazie a ciò, abbiamo avuto la certezza che i dati che ricevevamo fossero esattamente come ce li aspettavamo.
+
+### Persona 1
+
+Testo 1
+
+### Persona 2
+
+Testo 2
+
+### Persona 3
+
+Testo 3
