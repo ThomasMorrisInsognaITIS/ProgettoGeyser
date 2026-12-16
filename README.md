@@ -107,7 +107,11 @@ Ci siamo dovuti coordinare relativamente poco con gli altri gruppi; principalmen
 
 ### Fiandaca Jasmine Michela
 
-Testo 1
+Il mio contributo è simile a quello dei compagni, abbiamo svolto più o meno gli stessi compiti dividendoci il lavoro e collaborando per la realizzazione del progetto.
+Ho partecipato all’ideazione, allo sviluppo e alla verifica del funzionamento del codice, risolvendo eventuali problemi ed errori.
+Uno dei problemi tecnici riscontrati durante lo sviluppo ha riguardato la conversione delle immagini dei piatti. Le immagini venivano ricevute dal frontend in formato Base64 e dovevano essere convertite in un formato utilizzabile dall’applicazione per poter essere visualizzate correttamente.
+Per riscontrare il problema ho chiesto aiuto all’intelligenza artificiale, capendo come risolvere e correggere l’errore della conversazione del formato delle immagini.
+Per risolvere abbiamo utilizzato la conversione da Base64 e il caricamento dei dati attraverso un MemoryStream, trasformando successivamente il risultato in un’immagine Bitmap
 
 ### Insogna Thomas Morris
 
