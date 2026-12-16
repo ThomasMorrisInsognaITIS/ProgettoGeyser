@@ -111,8 +111,10 @@ Testo 1
 
 ### Insogna Thomas Morris
 
-Testo 2
+Ho partecipato nella scrittura codice e aiutato in parte a ideare le funzioni del codice.
+Un ostacolo si è presentato quando bisognava fare l'eseguibile, perché non avendo un server sempre acceso ogni volta l'IP cambiava, di conseguenza non potevamo mantenere un indirizzo IP fisso all'interno del codice.
+Per aggirare questo ostacolo ho creato una scheda che si apre all'avvio de programma chiedendo all'utente l'indirizzo del server.
 
 ### Villa Leonardo
 
-Testo 3
+
