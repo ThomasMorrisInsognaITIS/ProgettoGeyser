@@ -123,3 +123,13 @@ Per aggirare questo ostacolo ho creato una scheda che si apre all'avvio de progr
 
 Visto che abbiamo scritto il codice principalmente insieme è complicato discernere e ricordarsi chi abbia fatto cosa, ma sono comunque abbastanza sicuro che alcune parti le abbia fatte io. So infatti che ho scritto io il codice per invocare e interpretare le API e per salvare ed attingere dai dati salvati in locale.
 A questo proposito, mi ricordo di un errore in particolare che mi sono trovato a fronteggiare; una volta finita la parte che salvava in locale i dati ricevuti dalle API ogni volta che eseguivo e mi connettevo al server lui falliva e faceva fallback al menu hardcoded. Dopo aver compreso l'origine dell'errore ho riesaminato la funzione di salvataggio e ho notato come il codice di allora qualora mancassero le cartelle di salvataggio non le creava, generava eccezione e veniva considerata come fosse errore nella comunicazione. A questo punto, dopo aver corretto l'errore, ho deciso di aggiungere un try catch aggiuntivo per distinguere i problemi durante il salvataggio.
+
+# Download e installazione
+
+Al momento l'applicativo è disponibile solo per windows (sia 32bit sia 64 bit) a questo [link](https://github.com/ThomasMorrisInsognaITIS/ProgettoGeyser/releases/tag/Prerelease1.0.0).
+
+Se si vogliono scaricare direttamente, cliccare sulla seguente tabella:
+| Piattaforma | Link |
+|---|---|
+| Windows 32 bit | [Scarica l’installer](https://github.com/ThomasMorrisInsognaITIS/ProgettoGeyser/releases/download/Prerelease1.0.0/Geyser-win32bit-installer.exe) |
+| Windows 64 bit | [Scarica l’installer](https://github.com/ThomasMorrisInsognaITIS/ProgettoGeyser/releases/download/Prerelease1.0.0/Geyser-win64bit-installer.exe) |
