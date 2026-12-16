@@ -105,14 +105,14 @@ L’invio dell'ordine usa invece una richiesta POST con contenuto JSON in codifi
 
 Ci siamo dovuti coordinare relativamente poco con gli altri gruppi; principalmente con quello del server. Infatti, oltre a doverci comunicare ogni volta l'IP per la momentanea modalità di prova, ci siamo confrontati per definire le API necessarie, che cosa dovessero contenere le suddette API e l'ordine degli elementi. Grazie a ciò, abbiamo avuto la certezza che i dati che ricevevamo fossero esattamente come ce li aspettavamo.
 
-### Persona 1
+### Fiandaca Jasmine Michela
 
 Testo 1
 
-### Persona 2
+### Insogna Thomas Morris
 
 Testo 2
 
-### Persona 3
+### Villa Leonardo
 
 Testo 3
